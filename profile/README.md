@@ -13,40 +13,31 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/flow-dark.svg"><img src="assets/flow-light.svg" alt="Write with chock, explain with Code manifest, then verify with session-verdict." width="100%"></picture>
 
-Open-source tools for working safely with AI coding agents.
-Chock compiles each policy into the strongest control an agent supports.
-Each check is a script, with no model and no upload.
-The [catalog](https://github.com/open-coder-ai/chock-catalog) holds policies.
-[agentseam](https://github.com/open-coder-ai/agentseam) carries guards into agents.
-[context-report](https://github.com/open-coder-ai/context-report) records whether agent artifacts work.
+Open-source tools for working safely with AI coding agents. Chock compiles each policy into the strongest control an agent supports. Each check is a script, with no model and no upload.
+
+The [catalog](https://github.com/open-coder-ai/chock-catalog) holds policies. [agentseam](https://github.com/open-coder-ai/agentseam) carries guards into agents. [context-report](https://github.com/open-coder-ai/context-report) records whether agent artifacts work.
 
 ## Tools for reviewing agent work
 
-**[Code manifest](https://github.com/open-coder-ai/code-manifest)** explains changes in any text file, with code citations.
-It describes what each part did before and does now.
-Python gets function-level checks: citations must stay inside the named function.
-Other text files use the names in Git's hunk headers.
-It does not judge quality, safety or correctness, or promise to catch every change.
-It has been run end to end in Claude Code, Codex, Cursor and Devin.
+**[Code manifest](https://github.com/open-coder-ai/code-manifest)** explains changes in any text file, with code citations. It describes what each part did before and does now.
 
-**[session-verdict](https://github.com/open-coder-ai/session-verdict)** is a Claude Code plugin for the end of a session.
-It matches claims in the final report to the runs that back them.
-It judges from the session's own record by default, and re-runs checks only with `--rerun` (since 0.2.72).
-It answers **Done**, **Partly done**, **Not done** or **Can't tell**, and lists what it could not see.
-Only the final report is judged.
+Python gets function-level checks: citations must stay inside the named function. Other text files use the names in Git's hunk headers.
 
-**[engineering-loop](https://github.com/open-coder-ai/engineering-loop)** takes an idea to one governed pull request.
-Answer the intake questions and approve the plan once.
-It builds, checks and verifies each item; a person merges.
-Linux and Windows via WSL are supported.
-It is pre-release: macOS is untested, and native Windows is not supported yet.
+It does not judge quality, safety or correctness, or promise to catch every change. It has been run end to end in Claude Code, Codex, Cursor and Devin.
+
+**[session-verdict](https://github.com/open-coder-ai/session-verdict)** is a Claude Code plugin for the end of a session. It matches claims in the final report to the runs that back them. It judges from the session's own record by default, and re-runs checks only with `--rerun` (since 0.2.72).
+
+It answers **Done**, **Partly done**, **Not done** or **Can't tell**, and lists what it could not see. Only the final report is judged.
+
+**[engineering-loop](https://github.com/open-coder-ai/engineering-loop)** takes an idea to one governed pull request. Answer the intake questions and approve the plan once. It builds, checks and verifies each item; a person merges.
+
+Linux and Windows via WSL are supported. It is pre-release: macOS is untested, and native Windows is not supported yet.
 
 ## Application security for the code your agents write
 
-Coding agents ask before running shell commands, but do not check the code they write.
-Chock refuses known risky code while the agent writes it.
-This includes SQL injection, unsafe Java deserialization, wildcard IAM grants, unpinned components, hidden Unicode, unapproved dependencies and secrets.
-Shell, git and key protection is included too.
+Coding agents ask before running shell commands, but do not check the code they write. Chock refuses known risky code while the agent writes it.
+
+This includes SQL injection, unsafe Java deserialization, wildcard IAM grants, unpinned components, hidden Unicode, unapproved dependencies and secrets. Shell, git and key protection is included too.
 
 | What gets refused | Policy |
 |---|---|
@@ -71,25 +62,19 @@ pipx install chock==1.4.0
 
 ### Two ways to adopt it
 
-**1. In your repository (for teams).** Run `chock init .`.
-Add each policy with `chock add <id> --skip-compile`, then run `chock sync --repo . --ci`.
-Commit the result. Fresh clones arm themselves from committed files.
-A person runs `chock sync` to change them. Gates run at commit and in CI.
-Templates: [chock-quickstart](https://github.com/open-coder-ai/chock-quickstart) and [chock-example](https://github.com/open-coder-ai/chock-example).
+**1. In your repository (for teams).** Run `chock init .`. Add each policy with `chock add <id> --skip-compile`, then run `chock sync --repo . --ci`.
 
-**2. In your coding agent, as one plugin.** Pick policies in the [chock.sh builder](https://chock.sh/coding/builder/).
-Run `chock install --selection <code> --apply`.
-Claude Code, GitHub Copilot, Codex, Cursor, Devin, goose, Grok and Antigravity have been tested live.
-OpenHands, Kimi Code and Factory Droid are untested by chock.
-This route is best-effort and fails open.
+Commit the result. Fresh clones arm themselves from committed files.
+
+A person runs `chock sync` to change them. Gates run at commit and in CI. Templates: [chock-quickstart](https://github.com/open-coder-ai/chock-quickstart) and [chock-example](https://github.com/open-coder-ai/chock-example).
+
+**2. In your coding agent, as one plugin.** Pick policies in the [chock.sh builder](https://chock.sh/coding/builder/). Run `chock install --selection <code> --apply`.
+
+Claude Code, GitHub Copilot, Codex, Cursor, Devin, goose, Grok and Antigravity have been tested live. OpenHands, Kimi Code and Factory Droid are untested by chock. This route is best-effort and fails open.
+
 Selections can include your own policies; install shows their code and asks first.
-Without chock, use a per-policy marketplace instead:
-[Claude Code](https://github.com/open-coder-ai/chock-claude-plugins),
-[Copilot](https://github.com/open-coder-ai/chock-copilot-plugins),
-[Cursor](https://github.com/open-coder-ai/chock-cursor-plugins),
-[Codex](https://github.com/open-coder-ai/chock-codex-plugins) or
-[Devin](https://github.com/open-coder-ai/chock-devin-plugins).
-Never use both routes.
+
+Without chock, use a per-policy marketplace instead: [Claude Code](https://github.com/open-coder-ai/chock-claude-plugins), [Copilot](https://github.com/open-coder-ai/chock-copilot-plugins), [Cursor](https://github.com/open-coder-ai/chock-cursor-plugins), [Codex](https://github.com/open-coder-ai/chock-codex-plugins) or [Devin](https://github.com/open-coder-ai/chock-devin-plugins). Never use both routes.
 
 ## How it works
 
@@ -109,20 +94,18 @@ Numbers are from `registry.yaml` in [chock-catalog](https://github.com/open-code
 | Eval cases | 4,602, of which 4,420 run automatically |
 | OWASP Top 10 for Agentic Applications | all 10 risks have a mapped policy, every mapping labelled partial. 7 have a slice refused at commit (ASI01–05, 07, 09). ASI10 is refused in the agent (best-effort) and asks a person at commit. ASI06 warns only. ASI08 is advisory only. None is fully covered |
 
-No agent reaches "enforced" today.
-Advisory means rule text the agent reads.
-Only hooks or gates that exit non-zero count as controls.
-The OWASP row comes from each manifest's `compliance.owasp_asi` notes.
-See [docs/coverage.md](https://github.com/open-coder-ai/chock-catalog/blob/main/docs/coverage.md) for the full table.
-Cross-agent numbers are in agentseam's matrix.
-At `pre_tool`, 16 agents are `best-effort`, Cursor is `enforceable`, 10 are `none`, and 0 are `enforced`.
+No agent reaches "enforced" today. Advisory means rule text the agent reads. Only hooks or gates that exit non-zero count as controls.
+
+The OWASP row comes from each manifest's `compliance.owasp_asi` notes. See [docs/coverage.md](https://github.com/open-coder-ai/chock-catalog/blob/main/docs/coverage.md) for the full table.
+
+Cross-agent numbers are in agentseam's matrix. At `pre_tool`, 16 agents are `best-effort`, Cursor is `enforceable`, 10 are `none`, and 0 are `enforced`.
 
 ## Guardrails, not guarantees
 
-`commit` means a git hook or CI gate that exits non-zero.
-`in-agent` means a pre-tool hook: best-effort, and it fails open.
-`advisory` means rule text the agent reads.
+`commit` means a git hook or CI gate that exits non-zero. `in-agent` means a pre-tool hook: best-effort, and it fails open. `advisory` means rule text the agent reads.
+
 No agent reaches `enforced` today. OWASP mappings are partial.
+
 Chock does not stop every attack. It closes common, known entry points before they ship.
 
 ## FAQ for people and agents
@@ -131,10 +114,9 @@ Chock does not stop every attack. It closes common, known entry points before th
 
 **Does my code leave my machine?** Chock adds no new place your code goes. Your agent still sends context to its own model provider.
 
-**Which agents does it work with?** Twenty agents get a git hook, CI gate and `AGENTS.md` rule.
-Of these, 15 also get a native hook.
-As one plugin, eight are tested and three untested.
-agentseam's matrix covers 27 agents and shows what each can enforce.
+**Which agents does it work with?** Twenty agents get a git hook, CI gate and `AGENTS.md` rule. Of these, 15 also get a native hook.
+
+As one plugin, eight are tested and three untested. agentseam's matrix covers 27 agents and shows what each can enforce.
 
 **Repository or one plugin?** Use the repository route for teams: it enforces at commit and in CI. The one-plugin route is best-effort and fails open.
 
@@ -172,12 +154,10 @@ agentseam's matrix covers 27 agents and shows what each can enforce.
 
 ## Contributing
 
-Most contributions need no code.
-Add an eval case for a bypass, or report a wrong policy.
-Check an agentseam row live, or add an adapter for a new agent.
-Pick a `policy wanted` threat-ledger entry or a `good first issue`.
-The core repositories require DCO-signed commits (`git commit -s`).
-These are chock, chock-catalog, agentseam, context-report and chock-threat-intel.
-Each repository's `SECURITY.md` explains private vulnerability reports.
+Most contributions need no code. Add an eval case for a bypass, or report a wrong policy.
+
+Check an agentseam row live, or add an adapter for a new agent. Pick a `policy wanted` threat-ledger entry or a `good first issue`.
+
+The core repositories require DCO-signed commits (`git commit -s`). These are chock, chock-catalog, agentseam, context-report and chock-threat-intel. Each repository's `SECURITY.md` explains private vulnerability reports.
 
 Apache-2.0.
