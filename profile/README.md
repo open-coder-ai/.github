@@ -84,7 +84,65 @@ Claude Code, GitHub Copilot, Codex, Cursor, Devin, goose, Grok and Antigravity h
 
 Selections can include your own policies; install shows their code and asks first.
 
-Without chock, use a per-policy marketplace instead: [Claude Code](https://github.com/open-coder-ai/chock-claude-plugins), [Copilot](https://github.com/open-coder-ai/chock-copilot-plugins), [Cursor](https://github.com/open-coder-ai/chock-cursor-plugins), [Codex](https://github.com/open-coder-ai/chock-codex-plugins) or [Devin](https://github.com/open-coder-ai/chock-devin-plugins). Never use both routes.
+## chock as a plugin for your agent
+
+No chock on your machine? Install one policy as one plugin. You need Python 3.11 or later, git and bash.
+
+| Agent | Install | Repository |
+|---|---|---|
+| Claude Code | Two commands | [Claude plugins](https://github.com/open-coder-ai/chock-claude-plugins) |
+| GitHub Copilot (CLI, VS Code) | Add a marketplace | [Copilot plugins](https://github.com/open-coder-ai/chock-copilot-plugins) |
+| Cursor | Import or copy | [Cursor plugins](https://github.com/open-coder-ai/chock-cursor-plugins) |
+| Codex | Edit the config | [Codex plugins](https://github.com/open-coder-ai/chock-codex-plugins) |
+| Devin | One command | [Devin plugins](https://github.com/open-coder-ai/chock-devin-plugins) |
+
+The examples install `block-destructive-commands`. `PLUGINS.md` in each repository lists the other names. It also says if a plugin enforces or only advises in that agent. Read its line: some only ask or warn.
+
+**Claude Code.** Type these in Claude Code, one at a time:
+
+```text
+/plugin marketplace add open-coder-ai/chock-claude-plugins
+```
+
+```text
+/plugin install block-destructive-commands@chock
+```
+
+**GitHub Copilot.** Add this repository as a plugin marketplace in VS Code or GitHub Copilot:
+
+```text
+open-coder-ai/chock-copilot-plugins
+```
+
+Then install `block-destructive-commands` by name.
+
+**Cursor.** For a team: Dashboard → Plugins → Add Marketplace → Import from Repo. Use this address:
+
+```text
+https://github.com/open-coder-ai/chock-cursor-plugins
+```
+
+For one machine: copy the folder `cursor/block-destructive-commands/` to `~/.cursor/plugins/local/block-destructive-commands/`, then reload Cursor.
+
+**Codex.** Add this to `~/.codex/config.toml`:
+
+```toml
+[marketplaces.chock-codex]
+source_type = "git"
+source = "https://github.com/open-coder-ai/chock-codex-plugins.git"
+```
+
+Then install `block-destructive-commands` from `chock-codex` in the Plugins UI. **Approve its hook.** Until you do, the plugin is only text the agent reads.
+
+**Devin.** Run:
+
+```text
+devin plugins install open-coder-ai/chock-devin-plugins#devin/block-destructive-commands
+```
+
+This works in Devin CLI and Devin Desktop, not in Devin's cloud sessions. We have not tried these plugins in Devin ourselves yet.
+
+**What to expect.** Hooks inside an agent are best effort and can fail open: the action can still go through. For a team, use the repository route above. It also checks at commit and in CI. Use one route for a policy, never both.
 
 ## How it works
 
