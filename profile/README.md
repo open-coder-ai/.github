@@ -1,21 +1,15 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img src="assets/banner-light.svg" alt="Open-coder-ai: work safely with AI coding agents. Guardrails, plain-English changes, and proof of work." width="100%"></picture>
+<img src="assets/banner.svg" alt="open-coder-ai: Work safely with AI coding agents. Guardrails while they write. Plain English on what changed. Evidence for what they say they did. Open source, Apache-2.0, works across agents." width="100%">
 
-<table>
-<tr>
-<td width="50%"><a href="https://github.com/open-coder-ai/chock"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/chock-dark.svg"><img src="assets/chock-light.svg" alt="chock: Refuses known risky code while your coding agent writes it." width="100%"></picture></a></td>
-<td width="50%"><a href="https://github.com/open-coder-ai/code-manifest"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/code-manifest-dark.svg"><img src="assets/code-manifest-light.svg" alt="Code manifest: Explains code changes in plain English: what each part did before and does now." width="100%"></picture></a></td>
-</tr>
-<tr>
-<td width="50%"><a href="https://github.com/open-coder-ai/session-verdict"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/session-verdict-dark.svg"><img src="assets/session-verdict-light.svg" alt="session-verdict: Checks whether your coding agent really did what it said." width="100%"></picture></a></td>
-<td width="50%"><a href="https://github.com/open-coder-ai/engineering-loop"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/engineering-loop-dark.svg"><img src="assets/engineering-loop-light.svg" alt="engineering-loop: Takes an idea to one reviewed pull request, step by step." width="100%"></picture></a></td>
-</tr>
-<tr>
-<td width="50%"><a href="https://github.com/open-coder-ai/agentseam"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/agentseam-dark.svg"><img src="assets/agentseam-light.svg" alt="agentseam: Installs one guard into many coding agents, and says what each can enforce." width="100%"></picture></a></td>
-<td width="50%"><a href="https://github.com/open-coder-ai/context-report"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/context-report-dark.svg"><img src="assets/context-report-light.svg" alt="context-report: Finds what is broken in an agent plugin and tells you the fix." width="100%"></picture></a></td>
-</tr>
-</table>
+<p align="center">
+<a href="https://github.com/open-coder-ai/chock"><img src="assets/chock.svg" alt="chock: Refuses known risky code while your coding agent writes it." width="400"></a>
+<a href="https://github.com/open-coder-ai/code-manifest"><img src="assets/code-manifest.svg" alt="Code manifest: Explains code changes in plain English: what each part did before and does now." width="400"></a>
+<a href="https://github.com/open-coder-ai/session-verdict"><img src="assets/session-verdict.svg" alt="session-verdict: Checks whether your coding agent really did what it said." width="400"></a>
+<a href="https://github.com/open-coder-ai/engineering-loop"><img src="assets/engineering-loop.svg" alt="engineering-loop: Takes an idea to one reviewed pull request, step by step." width="400"></a>
+<a href="https://github.com/open-coder-ai/agentseam"><img src="assets/agentseam.svg" alt="agentseam: Installs one guard into many coding agents, and says what each can enforce." width="400"></a>
+<a href="https://github.com/open-coder-ai/context-report"><img src="assets/context-report.svg" alt="context-report: Finds what is broken in an agent plugin and tells you the fix." width="400"></a>
+</p>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/flow-dark.svg"><img src="assets/flow-light.svg" alt="Write with chock, explain with Code manifest, then verify with session-verdict." width="100%"></picture>
+<img src="assets/flow.svg" alt="Write with chock, explain with Code manifest, then verify with session-verdict." width="100%">
 
 Open-source tools for working safely with AI coding agents. Chock compiles each policy into the strongest control an agent supports. Each check is a script, with no model and no upload.
 
@@ -23,11 +17,11 @@ The [catalog](https://github.com/open-coder-ai/chock-catalog) holds policies. [a
 
 ## Tools for reviewing agent work
 
-**[Code manifest](https://github.com/open-coder-ai/code-manifest)** explains changes in any text file, with code citations. It describes what each part did before and does now.
+**[Code manifest](https://github.com/open-coder-ai/code-manifest)** explains changes to Python functions and changed regions in other text files, with code citations. It describes what each part did before and does now.
 
-Python gets function-level checks: citations must stay inside the named function. Other text files use the names in Git's hunk headers.
+Python gets function-level checks: citations must stay inside the named function. In other text files a region is named by a definition line, or else by its line numbers.
 
-It does not judge quality, safety or correctness, or promise to catch every change. It has been run end to end in Claude Code, Codex, Cursor and Devin.
+It does not judge quality, safety or correctness, or promise to catch every change. It has been run end to end in Claude Code, Codex, Cursor, Devin and GitHub Copilot.
 
 **[session-verdict](https://github.com/open-coder-ai/session-verdict)** is a Claude Code plugin for the end of a session. It matches claims in the final report to the runs that back them. It judges from the session's own record by default, and re-runs checks only with `--rerun` (since 0.2.72).
 
@@ -101,13 +95,13 @@ Without chock, use a per-policy marketplace instead: [Claude Code](https://githu
 
 ## What it stops
 
-Numbers are from `registry.yaml` in [chock-catalog](https://github.com/open-coder-ai/chock-catalog) at `38fb487`.
+Numbers are from `registry.yaml` in [chock-catalog](https://github.com/open-coder-ai/chock-catalog) at `2b16534`.
 
 | Measure | Value |
 |---|---|
-| Policies | 71: 35 enforced at commit, 11 in the agent (best-effort), 25 advisory |
-| Claude Code labels | 38 block, 4 ask, 5 warn, 24 advisory |
-| Eval cases | 4,602, of which 4,420 run automatically |
+| Policies | 77: 38 enforced at commit, 15 in the agent (best-effort), 24 advisory |
+| Claude Code labels | 42 block, 5 ask, 4 warn, 26 advisory |
+| Eval cases | 5,029, of which 4,851 run automatically |
 | OWASP Top 10 for Agentic Applications | all 10 risks have a mapped policy, every mapping labelled partial. 7 have a slice refused at commit (ASI01–05, 07, 09). ASI10 is refused in the agent (best-effort) and asks a person at commit. ASI06 warns only. ASI08 is advisory only. None is fully covered |
 
 No agent reaches "enforced" today. Advisory means rule text the agent reads. Only hooks or gates that exit non-zero count as controls.

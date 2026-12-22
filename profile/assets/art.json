@@ -1,0 +1,34 @@
+{
+  "_": "Every colour and word of the pictures in this folder, drawn by render.mjs: node profile/assets/render.mjs",
+  "palette": {
+    "ground": "#0B1220",
+    "box": "#141E33",
+    "line": "#2C3A57",
+    "ink": "#FFFFFF",
+    "soft": "#D0DCF2",
+    "quiet": "#B3C0DA",
+    "gold": "#FFDF99",
+    "sky": {"top": "#020417", "middle": "#101C40", "low": "#2C4A84", "star": "#B3CCFF", "rim": "#7AB4FF", "sun": ["#FFF9DB", "#FFCD83", "#B77150"], "earth": ["#FFFBE6", "#F4B568", "#638FDC", "#244276", "#070F29"]},
+    "mark": "#0D1626",
+    "mark_line": "#8A7440"
+  },
+  "banner": {
+    "name": "open-coder-ai",
+    "small": "Open source \u00b7 Apache-2.0 \u00b7 Works across agents",
+    "headline": ["Work safely with", "AI coding agents"],
+    "sentences": ["Guardrails while they write.", "Plain English on what changed.", "Evidence for what they say they did."]
+  },
+  "cards": {
+    "chock": {"name": "chock", "lines": ["Refuses known risky code while", "your coding agent writes it."], "sign": ["M16 2 28 7v8q0 9-12 15Q4 24 4 15V7Z", "M10 15l4 4 8-9"]},
+    "code-manifest": {"name": "Code manifest", "lines": ["Explains code changes in plain English:", "what each part did before and does now."], "sign": ["M6 2h13l7 7v21H6z M19 2v8h7", "M11 16h10m-10 6h7"]},
+    "session-verdict": {"name": "session-verdict", "lines": ["Checks whether your coding agent", "really did what it said."], "sign": ["M29 16a13 13 0 1 1-13-13q4 0 7 2", "M10 15l6 6L29 6"]},
+    "engineering-loop": {"name": "engineering-loop", "lines": ["Takes an idea to one reviewed", "pull request, step by step."], "sign": ["M4 15a12 12 0 0 1 22-6l2 4m0-8v8h-8M28 17a12 12 0 0 1-22 6l-2-4m0 8v-8h8"]},
+    "agentseam": {"name": "agentseam", "lines": ["Installs one guard into many coding agents,", "and says what each can enforce."], "sign": ["M3 16h7m0 0c8 0 5-10 12-10h7M10 16c8 0 5 10 12 10h7", "M10 16h19"]},
+    "context-report": {"name": "context-report", "lines": ["Finds what is broken in an agent plugin", "and tells you the fix."], "sign": ["M10 2v7m12-7v7M5 9h22v5a11 11 0 0 1-22 0Z M16 25v5", "M11 15l4 4 6-6"]}
+  },
+  "flow": {
+    "title": "Write, then explain, then verify",
+    "steps": [["Write", "chock"], ["Explain", "Code manifest"], ["Verify", "session-verdict"]],
+    "desc": "Write with chock, explain with Code manifest, then verify with session-verdict."
+  }
+}
