@@ -10,7 +10,8 @@
 <td width="50%"><a href="https://github.com/open-coder-ai/engineering-loop"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/engineering-loop-dark.svg"><img src="assets/engineering-loop-light.svg" alt="engineering-loop: Takes an idea to one reviewed pull request, step by step." width="100%"></picture></a></td>
 </tr>
 <tr>
-<td colspan="2" align="center"><a href="https://github.com/open-coder-ai/context-report"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/context-report-dark.svg"><img src="assets/context-report-light.svg" alt="context-report: Finds what is broken in an agent plugin and tells you the fix." width="50%"></picture></a></td>
+<td width="50%"><a href="https://github.com/open-coder-ai/agentseam"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/agentseam-dark.svg"><img src="assets/agentseam-light.svg" alt="agentseam: Installs one guard into many coding agents, and says what each can enforce." width="100%"></picture></a></td>
+<td width="50%"><a href="https://github.com/open-coder-ai/context-report"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/context-report-dark.svg"><img src="assets/context-report-light.svg" alt="context-report: Finds what is broken in an agent plugin and tells you the fix." width="100%"></picture></a></td>
 </tr>
 </table>
 
@@ -36,7 +37,11 @@ It answers **Done**, **Partly done**, **Not done** or **Can't tell**, and lists 
 
 Linux and Windows via WSL are supported. It is pre-release: macOS is untested, and native Windows is not supported yet.
 
-## A tool for plugin authors
+## Tools for guard and plugin authors
+
+**[agentseam](https://github.com/open-coder-ai/agentseam)** is a Python library and command-line tool. Write a guard once, and `agentseam install` adds it to the hooks of each agent it supports. When an agent cannot enforce something, it says so instead of installing a hook that does nothing.
+
+A guard at the agent is best-effort in most agents: if the hook crashes, the action goes through. Pair it with a check at commit or in CI.
 
 **[context-report](https://github.com/open-coder-ai/context-report)** finds what is broken in a plugin and tells you the fix. A plugin can install without an error and still do nothing: a script is not executable, an event name is misspelled, or a hook written for one agent never fires in another.
 
