@@ -140,7 +140,7 @@ Then install `block-destructive-commands` from `chock-codex` in the Plugins UI. 
 devin plugins install open-coder-ai/chock-devin-plugins#devin/block-destructive-commands
 ```
 
-This works in Devin CLI and Devin Desktop, not in Devin's cloud sessions. No install of these plugins has been recorded yet.
+This works in Devin CLI and Devin Desktop, not in Devin's cloud sessions. We have not tried these plugins in Devin ourselves yet.
 
 **What to expect.** Hooks inside an agent are best effort and can fail open: the action can still go through. For a team, use the repository route above. It also checks at commit and in CI. Use one route for a policy, never both.
 
