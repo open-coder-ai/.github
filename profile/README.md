@@ -9,13 +9,16 @@
 <td width="50%"><a href="https://github.com/open-coder-ai/session-verdict"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/session-verdict-dark.svg"><img src="assets/session-verdict-light.svg" alt="session-verdict: Checks whether your coding agent really did what it said." width="100%"></picture></a></td>
 <td width="50%"><a href="https://github.com/open-coder-ai/engineering-loop"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/engineering-loop-dark.svg"><img src="assets/engineering-loop-light.svg" alt="engineering-loop: Takes an idea to one reviewed pull request, step by step." width="100%"></picture></a></td>
 </tr>
+<tr>
+<td colspan="2" align="center"><a href="https://github.com/open-coder-ai/context-report"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/context-report-dark.svg"><img src="assets/context-report-light.svg" alt="context-report: Finds what is broken in an agent plugin and tells you the fix." width="50%"></picture></a></td>
+</tr>
 </table>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/flow-dark.svg"><img src="assets/flow-light.svg" alt="Write with chock, explain with Code manifest, then verify with session-verdict." width="100%"></picture>
 
 Open-source tools for working safely with AI coding agents. Chock compiles each policy into the strongest control an agent supports. Each check is a script, with no model and no upload.
 
-The [catalog](https://github.com/open-coder-ai/chock-catalog) holds policies. [agentseam](https://github.com/open-coder-ai/agentseam) carries guards into agents. [context-report](https://github.com/open-coder-ai/context-report) records whether agent artifacts work.
+The [catalog](https://github.com/open-coder-ai/chock-catalog) holds policies. [agentseam](https://github.com/open-coder-ai/agentseam) carries guards into agents. [context-report](https://github.com/open-coder-ai/context-report) checks whether plugins work.
 
 ## Tools for reviewing agent work
 
@@ -32,6 +35,14 @@ It answers **Done**, **Partly done**, **Not done** or **Can't tell**, and lists 
 **[engineering-loop](https://github.com/open-coder-ai/engineering-loop)** takes an idea to one governed pull request. Answer the intake questions and approve the plan once. It builds, checks and verifies each item; a person merges.
 
 Linux and Windows via WSL are supported. It is pre-release: macOS is untested, and native Windows is not supported yet.
+
+## A tool for plugin authors
+
+**[context-report](https://github.com/open-coder-ai/context-report)** finds what is broken in a plugin and tells you the fix. A plugin can install without an error and still do nothing: a script is not executable, an event name is misspelled, or a hook written for one agent never fires in another.
+
+`context-report check` works for Claude Code, Codex, Copilot and Cursor plugins, on your machine and in CI (since 0.2.0). By default it reads files and runs nothing.
+
+It can tell you a hook can start. It cannot tell you the agent called it, and it is not tested on Windows.
 
 ## Application security for the code your agents write
 
@@ -141,7 +152,7 @@ As one plugin, eight are tested and three untested. agentseam's matrix covers 27
 | [chock](https://github.com/open-coder-ai/chock) | Compiles policies into git hooks, CI gates or agent pre-tool hooks. |
 | [chock-catalog](https://github.com/open-coder-ai/chock-catalog) | The policies, each labelled with what it actually enforces and with its eval counts. |
 | [agentseam](https://github.com/open-coder-ai/agentseam) | One API for agent hooks, instructions, plugins and config. Includes a matrix of what each agent can enforce. |
-| [context-report](https://github.com/open-coder-ai/context-report) | An open, signed report format showing whether plugins, hooks, skills, `AGENTS.md` and MCP servers work. |
+| [context-report](https://github.com/open-coder-ai/context-report) | Finds what is broken in a plugin, skill or instruction file, with the fix. Also an open report format others can verify. |
 | [chock-threat-intel](https://github.com/open-coder-ai/chock-threat-intel) | Weekly threats, reviewed by people and scored against the catalog. Unofficial: verify at the source. |
 | [chock-quickstart](https://github.com/open-coder-ai/chock-quickstart) | Template repository: exactly what `chock init` leaves behind. |
 | [chock-example](https://github.com/open-coder-ai/chock-example) | Template repository: a working adoption with one policy per layer (hook, rule, skill). |
