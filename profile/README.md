@@ -4,7 +4,7 @@
 <a href="https://github.com/open-coder-ai/chock"><img src="assets/chock.svg" alt="chock: Refuses known risky code while your coding agent writes it." width="400"></a>
 <a href="https://github.com/open-coder-ai/code-manifest"><img src="assets/code-manifest.svg" alt="Code manifest: Explains code changes in plain English: what each part did before and does now." width="400"></a>
 <a href="https://github.com/open-coder-ai/session-verdict"><img src="assets/session-verdict.svg" alt="session-verdict: Checks whether your coding agent really did what it said." width="400"></a>
-<a href="https://github.com/open-coder-ai/engineering-loop"><img src="assets/engineering-loop.svg" alt="engineering-loop: Takes an idea to one reviewed pull request, step by step." width="400"></a>
+<a href="https://github.com/open-coder-ai/engineering-loop"><img src="assets/engineering-loop.svg" alt="engineering-loop: Ask for a change. It is checked. You merge one pull request." width="400"></a>
 <a href="https://github.com/open-coder-ai/agentseam"><img src="assets/agentseam.svg" alt="agentseam: Installs one guard into many coding agents, and says what each can enforce." width="400"></a>
 <a href="https://github.com/open-coder-ai/context-report"><img src="assets/context-report.svg" alt="context-report: Finds what is broken in an agent plugin and tells you the fix." width="400"></a>
 </p>
@@ -27,9 +27,9 @@ It does not judge quality, safety or correctness, or promise to catch every chan
 
 It answers **Done**, **Partly done**, **Not done** or **Can't tell**, and lists what it could not see. Only the final report is judged.
 
-**[engineering-loop](https://github.com/open-coder-ai/engineering-loop)** takes an idea to one governed pull request. Answer the intake questions and approve the plan once. It builds, checks and verifies each item; a person merges.
+**[engineering-loop](https://github.com/open-coder-ai/engineering-loop)** builds a change you ask for. A program checks it; you review and merge one pull request. For bigger work, answer its questions and approve the plan once.
 
-Linux and Windows via WSL are supported. It is pre-release: macOS is untested, and native Windows is not supported yet.
+Linux and Windows via WSL are supported. It is pre-release: macOS is untested. The loop's tests pass on native Windows; a person's real run there is still missing. For now use WSL for real work.
 
 ## Tools for guard and plugin authors
 
