@@ -14,7 +14,7 @@ falls back to when it does not carry its own.
 
 GitHub applies `CONTRIBUTING.md`, `SECURITY.md`, `SUPPORT.md` and `CODE_OF_CONDUCT.md` to any
 public repository in the organisation that lacks the file. A repository's own file always
-wins, so the framework, catalog, primitives layer and report format keep their more specific
+wins, so the framework, catalog and primitives layer keep their more specific
 guides; the defaults here serve the demo repositories, the threat-intel digest and the four
 generated plugin distributions.
 

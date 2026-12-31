@@ -2,23 +2,22 @@
 
 <p align="center">
 <a href="https://github.com/open-coder-ai/chock"><img src="assets/chock.svg" alt="chock: Refuses known risky code while your coding agent writes it." width="400"></a>
-<a href="https://github.com/open-coder-ai/code-manifest"><img src="assets/code-manifest.svg" alt="Code manifest: Explains code changes in plain English: what each part did before and does now." width="400"></a>
+<a href="https://github.com/open-coder-ai/code-manifest"><img src="assets/code-manifest.svg" alt="Code manifest: Explains a code change in easy English, and shows what to look at first." width="400"></a>
 <a href="https://github.com/open-coder-ai/agentseam"><img src="assets/agentseam.svg" alt="agentseam: Installs one guard into many coding agents, and says what each can enforce." width="400"></a>
-<a href="https://github.com/open-coder-ai/context-report"><img src="assets/context-report.svg" alt="context-report: Finds what is broken in an agent plugin and tells you the fix." width="400"></a>
 <a href="https://github.com/open-coder-ai/agent-localhost"><img src="assets/agent-localhost.svg" alt="agent-localhost: Your coding agent runs your app's tests on your computer, against simulations." width="400"></a>
 </p>
 
 Open-source tools for working safely with AI coding agents. Chock compiles each policy into the strongest control an agent supports. Each check is a script, with no model and no upload.
 
-The [catalog](https://github.com/open-coder-ai/chock-catalog) holds policies. [agentseam](https://github.com/open-coder-ai/agentseam) carries guards into agents. [context-report](https://github.com/open-coder-ai/context-report) checks whether plugins work.
+The [catalog](https://github.com/open-coder-ai/chock-catalog) holds policies. [agentseam](https://github.com/open-coder-ai/agentseam) carries guards into agents.
 
 ## A tool for reviewing agent work
 
-**[Code manifest](https://github.com/open-coder-ai/code-manifest)** explains changes to Python functions and changed regions in other text files, with code citations. It describes what each part did before and does now.
+**[Code manifest](https://github.com/open-coder-ai/code-manifest)** lets your coding agent explain a code change in easy English to somebody who hasn't read the code. A fresh agent reads the change, not your plan. You get one screen: what will be different after the merge, at most three places to look at first, and what the agent didn't read.
 
-Python gets function-level checks: citations must stay inside the named function. In other text files a region is named by a definition line, or else by its line numbers.
+Ask it to look for security holes too, and another fresh agent does only that. In our practice changes it missed some and also warned about changes without a hole. The README has the numbers.
 
-It does not judge quality, safety or correctness, or promise to catch every change. It has been run end to end in Claude Code, Codex, Cursor, Devin and GitHub Copilot.
+It is a page of instructions, not a program, and it is not a safety check. So far this version has run only in Claude Code.
 
 ## Tests that your agent can run itself
 
@@ -28,17 +27,11 @@ With agent-localhost, the agent starts simulations of those systems on your comp
 
 It is an instruction to the agent, not a lock, so keep real logins out of its reach. So far it has run only on small practice apps.
 
-## Tools for guard and plugin authors
+## A tool for guard authors
 
 **[agentseam](https://github.com/open-coder-ai/agentseam)** is a Python library and command-line tool. Write a guard once, and `agentseam install` adds it to the hooks of each agent it supports. When an agent cannot enforce something, it says so instead of installing a hook that does nothing.
 
 A guard at the agent is best-effort in most agents: if the hook crashes, the action goes through. Pair it with a check at commit or in CI.
-
-**[context-report](https://github.com/open-coder-ai/context-report)** finds what is broken in a plugin and tells you the fix. A plugin can install without an error and still do nothing: a script is not executable, an event name is misspelled, or a hook written for one agent never fires in another.
-
-`context-report check` works for Claude Code, Codex, Copilot and Cursor plugins, on your machine and in CI (since 0.2.0). By default it reads files and runs nothing.
-
-It can tell you a hook can start. It cannot tell you the agent called it, and it is not tested on Windows.
 
 ## Application security for the code your agents write
 
@@ -206,7 +199,7 @@ As one plugin, eight are tested and three untested. agentseam's matrix covers 27
 | [chock](https://github.com/open-coder-ai/chock) | Compiles policies into git hooks, CI gates or agent pre-tool hooks. |
 | [chock-catalog](https://github.com/open-coder-ai/chock-catalog) | The policies, each labelled with what it actually enforces and with its eval counts. |
 | [agentseam](https://github.com/open-coder-ai/agentseam) | One API for agent hooks, instructions, plugins and config. Includes a matrix of what each agent can enforce. |
-| [context-report](https://github.com/open-coder-ai/context-report) | Finds what is broken in a plugin, skill or instruction file, with the fix. Also an open report format others can verify. |
+| [code-manifest](https://github.com/open-coder-ai/code-manifest) | Instructions with which your coding agent explains a code change in easy English. |
 | [agent-localhost](https://github.com/open-coder-ai/agent-localhost) | Instructions and a setup skill, so that a coding agent runs your app's tests on your computer, against simulations. |
 | [chock-threat-intel](https://github.com/open-coder-ai/chock-threat-intel) | Weekly threats, reviewed by people and scored against the catalog. Unofficial: verify at the source. |
 | [chock-quickstart](https://github.com/open-coder-ai/chock-quickstart) | Template repository: exactly what `chock init` leaves behind. |
@@ -224,6 +217,6 @@ Most contributions need no code. Add an eval case for a bypass, or report a wron
 
 Check an agentseam row live, or add an adapter for a new agent. Pick a `policy wanted` threat-ledger entry or a `good first issue`.
 
-The core repositories require DCO-signed commits (`git commit -s`). These are chock, chock-catalog, agentseam, context-report and chock-threat-intel. Each repository's `SECURITY.md` explains private vulnerability reports.
+The core repositories require DCO-signed commits (`git commit -s`). These are chock, chock-catalog, agentseam and chock-threat-intel. Each repository's `SECURITY.md` explains private vulnerability reports.
 
 Apache-2.0.

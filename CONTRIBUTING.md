@@ -5,7 +5,6 @@ it; read that one first. Where they exist, they are more specific and they win:
 [chock](https://github.com/open-coder-ai/chock/blob/main/CONTRIBUTING.md),
 [chock-catalog](https://github.com/open-coder-ai/chock-catalog/blob/main/CONTRIBUTING.md),
 [agentseam](https://github.com/open-coder-ai/agentseam/blob/main/CONTRIBUTING.md),
-[context-report](https://github.com/open-coder-ai/context-report/blob/main/CONTRIBUTING.md),
 [chock-threat-intel](https://github.com/open-coder-ai/chock-threat-intel/blob/main/CONTRIBUTING.md).
 
 ## The rule every repository shares

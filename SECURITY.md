@@ -1,8 +1,8 @@
 # Security Policy
 
 This is the organisation-wide default, applied to any `open-coder-ai` repository that does
-not carry its own `SECURITY.md`. The framework, the catalog, the primitives layer and the
-report format each have their own, with supported versions, verification steps and a threat
+not carry its own `SECURITY.md`. The framework, the catalog and the primitives layer each
+have their own, with supported versions, verification steps and a threat
 model; read that one when it exists.
 
 ## Reporting a vulnerability
@@ -14,7 +14,6 @@ model; read that one when it exists.
   - framework: <https://github.com/open-coder-ai/chock/security/advisories/new>
   - catalog: <https://github.com/open-coder-ai/chock-catalog/security/advisories/new>
   - primitives layer: <https://github.com/open-coder-ai/agentseam/security/advisories/new>
-  - report format: <https://github.com/open-coder-ai/context-report/security/advisories/new>
 - Include the affected artifact or tool path, reproduction steps, and the impact you
   believe it has.
 
