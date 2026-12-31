@@ -6,7 +6,7 @@
 <a href="https://github.com/open-coder-ai/session-verdict"><img src="assets/session-verdict.svg" alt="session-verdict: Checks whether your coding agent really did what it said." width="400"></a>
 <a href="https://github.com/open-coder-ai/agentseam"><img src="assets/agentseam.svg" alt="agentseam: Installs one guard into many coding agents, and says what each can enforce." width="400"></a>
 <a href="https://github.com/open-coder-ai/context-report"><img src="assets/context-report.svg" alt="context-report: Finds what is broken in an agent plugin and tells you the fix." width="400"></a>
-<a href="https://github.com/open-coder-ai/agent-localhost"><img src="assets/agent-localhost.svg" alt="agent-localhost: Your coding agent runs your app's tests on your computer, against simulations." width="400"></a>
+<a href="https://github.com/open-coder-ai/agent-localhost"><img src="assets/agent-localhost.svg" alt="agent-localhost: Your coding agent tests your app in its session, against simulations." width="400"></a>
 </p>
 
 <img src="assets/flow.svg" alt="Write with chock, explain with Code manifest, then verify with session-verdict." width="100%">
@@ -31,7 +31,9 @@ It answers **Done**, **Partly done**, **Not done** or **Can't tell**, and lists 
 
 **[agent-localhost](https://github.com/open-coder-ai/agent-localhost)** gives a coding agent an environment to test in. An app needs other systems, such as a database, a login server or backend services, and many companies don't let an agent connect to the real ones. So the agent only writes the code, and a developer has to test it.
 
-With agent-localhost, the agent starts simulations of those systems on your computer and runs your app's tests against them. No containers, and no file of your app or tests changes. You decide the test data and the tools before anything runs.
+With agent-localhost, the agent does that in its own session: it starts simulations of those systems on your computer and runs your app's tests against them. No containers, and no file of your app or tests changes. You decide the test data and the tools before anything runs.
+
+It can run resilience tests too (chaos testing): what does your app do when a web service, a database (since 0.4.0) or Kafka fails, is slow or loses an answer? You decide what gets disturbed. The report says whether anything was lost or done twice.
 
 It is an instruction to the agent, not a lock, so keep real logins out of its reach. So far it has run only on small practice apps.
 
@@ -214,7 +216,7 @@ As one plugin, eight are tested and three untested. agentseam's matrix covers 27
 | [chock-catalog](https://github.com/open-coder-ai/chock-catalog) | The policies, each labelled with what it actually enforces and with its eval counts. |
 | [agentseam](https://github.com/open-coder-ai/agentseam) | One API for agent hooks, instructions, plugins and config. Includes a matrix of what each agent can enforce. |
 | [context-report](https://github.com/open-coder-ai/context-report) | Finds what is broken in a plugin, skill or instruction file, with the fix. Also an open report format others can verify. |
-| [agent-localhost](https://github.com/open-coder-ai/agent-localhost) | Instructions and a setup skill, so that a coding agent runs your app's tests on your computer, against simulations. |
+| [agent-localhost](https://github.com/open-coder-ai/agent-localhost) | Instructions and two skills, so that a coding agent tests your app in its own session, against simulations: functional tests and resilience tests. |
 | [chock-threat-intel](https://github.com/open-coder-ai/chock-threat-intel) | Weekly threats, reviewed by people and scored against the catalog. Unofficial: verify at the source. |
 | [chock-quickstart](https://github.com/open-coder-ai/chock-quickstart) | Template repository: exactly what `chock init` leaves behind. |
 | [chock-example](https://github.com/open-coder-ai/chock-example) | Template repository: a working adoption with one policy per layer (hook, rule, skill). |
