@@ -1,31 +1,26 @@
-<img src="assets/banner.svg" alt="open-coder-ai: Work safely with AI coding agents. Guardrails while they write. Plain English on what changed. Evidence for what they say they did. Open source, Apache-2.0, works across agents." width="100%">
+<img src="assets/banner.svg" alt="open-coder-ai: Work safely with AI coding agents. Guardrails while they write. Plain English on what changed. Tests they can run themselves. Open source, Apache-2.0, works across agents." width="100%">
 
 <p align="center">
 <a href="https://github.com/open-coder-ai/chock"><img src="assets/chock.svg" alt="chock: Refuses known risky code while your coding agent writes it." width="400"></a>
 <a href="https://github.com/open-coder-ai/code-manifest"><img src="assets/code-manifest.svg" alt="Code manifest: Explains code changes in plain English: what each part did before and does now." width="400"></a>
-<a href="https://github.com/open-coder-ai/session-verdict"><img src="assets/session-verdict.svg" alt="session-verdict: Checks whether your coding agent really did what it said." width="400"></a>
 <a href="https://github.com/open-coder-ai/agentseam"><img src="assets/agentseam.svg" alt="agentseam: Installs one guard into many coding agents, and says what each can enforce." width="400"></a>
 <a href="https://github.com/open-coder-ai/context-report"><img src="assets/context-report.svg" alt="context-report: Finds what is broken in an agent plugin and tells you the fix." width="400"></a>
 <a href="https://github.com/open-coder-ai/agent-localhost"><img src="assets/agent-localhost.svg" alt="agent-localhost: Your coding agent runs your app's tests on your computer, against simulations." width="400"></a>
 </p>
 
-<img src="assets/flow.svg" alt="Write with chock, explain with Code manifest, then verify with session-verdict." width="100%">
+<img src="assets/flow.svg" alt="Write with chock, test with agent-localhost, then explain with Code manifest." width="100%">
 
 Open-source tools for working safely with AI coding agents. Chock compiles each policy into the strongest control an agent supports. Each check is a script, with no model and no upload.
 
 The [catalog](https://github.com/open-coder-ai/chock-catalog) holds policies. [agentseam](https://github.com/open-coder-ai/agentseam) carries guards into agents. [context-report](https://github.com/open-coder-ai/context-report) checks whether plugins work.
 
-## Tools for reviewing agent work
+## A tool for reviewing agent work
 
 **[Code manifest](https://github.com/open-coder-ai/code-manifest)** explains changes to Python functions and changed regions in other text files, with code citations. It describes what each part did before and does now.
 
 Python gets function-level checks: citations must stay inside the named function. In other text files a region is named by a definition line, or else by its line numbers.
 
 It does not judge quality, safety or correctness, or promise to catch every change. It has been run end to end in Claude Code, Codex, Cursor, Devin and GitHub Copilot.
-
-**[session-verdict](https://github.com/open-coder-ai/session-verdict)** is a Claude Code plugin for the end of a session. It matches claims in the final report to the runs that back them. It judges from the session's own record by default, and re-runs checks only with `--rerun` (since 0.2.72).
-
-It answers **Done**, **Partly done**, **Not done** or **Can't tell**, and lists what it could not see. Only the final report is judged.
 
 ## Tests that your agent can run itself
 
