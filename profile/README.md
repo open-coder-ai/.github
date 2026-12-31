@@ -6,6 +6,7 @@
 <a href="https://github.com/open-coder-ai/session-verdict"><img src="assets/session-verdict.svg" alt="session-verdict: Checks whether your coding agent really did what it said." width="400"></a>
 <a href="https://github.com/open-coder-ai/agentseam"><img src="assets/agentseam.svg" alt="agentseam: Installs one guard into many coding agents, and says what each can enforce." width="400"></a>
 <a href="https://github.com/open-coder-ai/context-report"><img src="assets/context-report.svg" alt="context-report: Finds what is broken in an agent plugin and tells you the fix." width="400"></a>
+<a href="https://github.com/open-coder-ai/agent-localhost"><img src="assets/agent-localhost.svg" alt="agent-localhost: Your coding agent runs your app's tests on your computer, against simulations." width="400"></a>
 </p>
 
 <img src="assets/flow.svg" alt="Write with chock, explain with Code manifest, then verify with session-verdict." width="100%">
@@ -25,6 +26,14 @@ It does not judge quality, safety or correctness, or promise to catch every chan
 **[session-verdict](https://github.com/open-coder-ai/session-verdict)** is a Claude Code plugin for the end of a session. It matches claims in the final report to the runs that back them. It judges from the session's own record by default, and re-runs checks only with `--rerun` (since 0.2.72).
 
 It answers **Done**, **Partly done**, **Not done** or **Can't tell**, and lists what it could not see. Only the final report is judged.
+
+## Tests that your agent can run itself
+
+**[agent-localhost](https://github.com/open-coder-ai/agent-localhost)** gives a coding agent an environment to test in. An app needs other systems, such as a database, a login server or backend services, and many companies don't let an agent connect to the real ones. So the agent only writes the code, and a developer has to test it.
+
+With agent-localhost, the agent starts simulations of those systems on your computer and runs your app's tests against them. No containers, and no file of your app or tests changes. You decide the test data and the tools before anything runs.
+
+It is an instruction to the agent, not a lock, so keep real logins out of its reach. So far it has run only on small practice apps.
 
 ## Tools for guard and plugin authors
 
@@ -205,6 +214,7 @@ As one plugin, eight are tested and three untested. agentseam's matrix covers 27
 | [chock-catalog](https://github.com/open-coder-ai/chock-catalog) | The policies, each labelled with what it actually enforces and with its eval counts. |
 | [agentseam](https://github.com/open-coder-ai/agentseam) | One API for agent hooks, instructions, plugins and config. Includes a matrix of what each agent can enforce. |
 | [context-report](https://github.com/open-coder-ai/context-report) | Finds what is broken in a plugin, skill or instruction file, with the fix. Also an open report format others can verify. |
+| [agent-localhost](https://github.com/open-coder-ai/agent-localhost) | Instructions and a setup skill, so that a coding agent runs your app's tests on your computer, against simulations. |
 | [chock-threat-intel](https://github.com/open-coder-ai/chock-threat-intel) | Weekly threats, reviewed by people and scored against the catalog. Unofficial: verify at the source. |
 | [chock-quickstart](https://github.com/open-coder-ai/chock-quickstart) | Template repository: exactly what `chock init` leaves behind. |
 | [chock-example](https://github.com/open-coder-ai/chock-example) | Template repository: a working adoption with one policy per layer (hook, rule, skill). |
