@@ -8,8 +8,6 @@
 <a href="https://github.com/open-coder-ai/agent-localhost"><img src="assets/agent-localhost.svg" alt="agent-localhost: Your coding agent runs your app's tests on your computer, against simulations." width="400"></a>
 </p>
 
-<img src="assets/flow.svg" alt="Write with chock, test with agent-localhost, then explain with Code manifest." width="100%">
-
 Open-source tools for working safely with AI coding agents. Chock compiles each policy into the strongest control an agent supports. Each check is a script, with no model and no upload.
 
 The [catalog](https://github.com/open-coder-ai/chock-catalog) holds policies. [agentseam](https://github.com/open-coder-ai/agentseam) carries guards into agents. [context-report](https://github.com/open-coder-ai/context-report) checks whether plugins work.
