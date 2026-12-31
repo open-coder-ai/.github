@@ -24,7 +24,8 @@
     "session-verdict": {"name": "session-verdict", "lines": ["Checks whether your coding agent", "really did what it said."], "sign": ["M29 16a13 13 0 1 1-13-13q4 0 7 2", "M10 15l6 6L29 6"]},
     "engineering-loop": {"name": "engineering-loop", "lines": ["Ask for a change. It is checked.", "You merge one pull request."], "sign": ["M4 15a12 12 0 0 1 22-6l2 4m0-8v8h-8M28 17a12 12 0 0 1-22 6l-2-4m0 8v-8h8"]},
     "agentseam": {"name": "agentseam", "lines": ["Installs one guard into many coding agents,", "and says what each can enforce."], "sign": ["M3 16h7m0 0c8 0 5-10 12-10h7M10 16c8 0 5 10 12 10h7", "M10 16h19"]},
-    "context-report": {"name": "context-report", "lines": ["Finds what is broken in an agent plugin", "and tells you the fix."], "sign": ["M10 2v7m12-7v7M5 9h22v5a11 11 0 0 1-22 0Z M16 25v5", "M11 15l4 4 6-6"]}
+    "context-report": {"name": "context-report", "lines": ["Finds what is broken in an agent plugin", "and tells you the fix."], "sign": ["M10 2v7m12-7v7M5 9h22v5a11 11 0 0 1-22 0Z M16 25v5", "M11 15l4 4 6-6"]},
+    "agent-localhost": {"name": "agent-localhost", "lines": ["Your coding agent runs your app's tests", "on your computer, against simulations."], "sign": ["M6 5h20v16H6z M2 26h28", "M11 13l4 4 7-8"]}
   },
   "flow": {
     "title": "Write, then explain, then verify",
