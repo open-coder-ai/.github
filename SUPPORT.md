@@ -3,9 +3,8 @@
 This is the organisation-wide default; a repository's own `SUPPORT.md` overrides it.
 
 - **Questions and ideas** → Discussions on
-  [chock](https://github.com/open-coder-ai/chock/discussions),
-  [chock-catalog](https://github.com/open-coder-ai/chock-catalog/discussions) or
-  [context-report](https://github.com/open-coder-ai/context-report/discussions), whichever
+  [chock](https://github.com/open-coder-ai/chock/discussions) or
+  [chock-catalog](https://github.com/open-coder-ai/chock-catalog/discussions), whichever
   owns the thing you are asking about. Telling us what is confusing is a contribution.
 - **Bugs** → an issue on the repository that owns the source, with a reproduction. The
   four generated plugin distributions point you to the catalog for policy content and to

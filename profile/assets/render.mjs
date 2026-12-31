@@ -75,19 +75,5 @@ const card = (id, { name, lines, sign }) => {
   write(id, W, H, name, lines.join(' '), out);
 };
 
-const flow = () => {
-  const F = A.flow, W = 720, H = 112, BOX = 196, GAP = 54;
-  let out = `<rect width="${W}" height="${H}" rx="16" fill="${C.ground}"/>`;
-  F.steps.forEach(([step, tool], i) => {
-    const x = 12 + i * (BOX + GAP);
-    out += `<rect x="${x}" y="14" width="${BOX}" height="84" rx="14" fill="${C.box}" stroke="${C.line}" stroke-width="2"/>`;
-    const centre = { extra: ' text-anchor="middle"' };
-    out += text(x + BOX / 2, 50, step, { size: 25, bold: true, ...centre }) + text(x + BOX / 2, 80, tool, { fill: C.gold, size: 20, ...centre });
-    if (i) out += `<path d="M${x - GAP + 12} 56h28m-9-8 9 8-9 8" fill="none" stroke="${C.quiet}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
-  });
-  write('flow', W, H, F.title, F.desc, out);
-};
-
 banner();
 Object.entries(A.cards).forEach(([id, c]) => card(id, c));
-flow();
